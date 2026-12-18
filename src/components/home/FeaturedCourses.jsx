@@ -1,4 +1,4 @@
-import featuredStudentImg from "../../assets/images/FeaturedCourses.png";
+import featuredStudentImg from "../../assets/images/featuredCourses.png";
 import featuredMobileImg from "../../assets/images/FeaturedCourses-mobile.png";
 import { useEffect, useMemo, useRef } from "react";
 import { Link } from "react-router-dom";

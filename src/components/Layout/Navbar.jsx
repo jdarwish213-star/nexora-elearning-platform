@@ -21,19 +21,6 @@ const SearchIcon = (props) => (
   </svg>
 );
 
-const SunIcon = (props) => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" {...props}>
-    <circle cx="12" cy="12" r="4" />
-    <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
-  </svg>
-);
-
-const MoonIcon = (props) => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" {...props}>
-    <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" />
-  </svg>
-);
-
 const UserIcon = (props) => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" {...props}>
     <circle cx="12" cy="8" r="4" />
@@ -111,7 +98,6 @@ const NAV_LINKS = [
   { to: "/", label: "Home" },
   { to: "/courses", label: "Courses" },
   { to: "/about", label: "About" },
- 
 ];
 
 const CONFETTI_COLORS = [
@@ -159,7 +145,6 @@ const readStoredUser = () => {
 const Navbar = ({ className = "" }) => {
   const navigate = useNavigate();
 
-  // Language store
   const language = useLanguageStore((state) => state.language);
   const toggleLanguage = useLanguageStore((state) => state.toggleLanguage);
 
@@ -201,10 +186,6 @@ const Navbar = ({ className = "" }) => {
   const [logoutConfirmOpen, setLogoutConfirmOpen] = useState(false);
 
   const [scrolled, setScrolled] = useState(false);
-
-  const [dark, setDark] = useState(
-    () => localStorage.getItem("theme") === "dark"
-  );
 
   const searchSuggestions = useMemo(() => {
     const trimmed = query.trim().toLowerCase();
@@ -258,13 +239,9 @@ const Navbar = ({ className = "" }) => {
   }, []);
 
   useEffect(() => {
-    document.documentElement.classList.toggle("dark", dark);
-    localStorage.setItem("theme", dark ? "dark" : "light");
-  }, [dark]);
-
-  const toggleTheme = () => {
-    setDark((prev) => !prev);
-  };
+    document.documentElement.classList.remove("dark");
+    localStorage.setItem("theme", "light");
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -527,8 +504,8 @@ const Navbar = ({ className = "" }) => {
   };
 
   const profileDropdown = (
-    <div className="absolute right-0 top-full z-[100] mt-3 w-[275px] origin-top-right animate-[nx-dropdown_.2s_ease-out] overflow-hidden rounded-2xl border border-[#DCE7FF] bg-white shadow-[0_15px_45px_rgba(0,67,254,0.16)] dark:bg-[#0B0F19]">
-      <div className="border-b border-[#E0E9FF] bg-gradient-to-r from-[#F5F8FF] to-white px-5 py-4 dark:from-[#111827] dark:to-[#0B0F19]">
+    <div className="absolute right-0 top-full z-[100] mt-3 w-[275px] origin-top-right animate-[nx-dropdown_.2s_ease-out] overflow-hidden rounded-2xl border border-[#DCE7FF] bg-white shadow-[0_15px_45px_rgba(0,67,254,0.16)]">
+      <div className="border-b border-[#E0E9FF] bg-gradient-to-r from-[#F5F8FF] to-white px-5 py-4">
         <div className="flex items-center gap-3">
           <div className="grid h-11 w-11 shrink-0 place-items-center overflow-hidden rounded-full bg-[#EAF1FF] text-[#0043FE]">
             {userProfile?.avatar ? (
@@ -597,7 +574,7 @@ const Navbar = ({ className = "" }) => {
         <button
           type="button"
           onClick={requestLogout}
-          className="group flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold text-red-500 transition duration-200 hover:bg-red-50 dark:hover:bg-red-950/30"
+          className="group flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold text-red-500 transition duration-200 hover:bg-red-50"
         >
           <LogoutIcon className="h-[19px] w-[19px] transition group-hover:-translate-x-1" />
           <span>Sign Out</span>
@@ -612,7 +589,7 @@ const Navbar = ({ className = "" }) => {
       onClick={() => setProfileModalOpen(false)}
     >
       <div
-        className="nx-login-card relative my-auto w-full max-w-lg overflow-hidden rounded-3xl border border-[#DCE7FF] bg-white p-6 shadow-2xl dark:bg-[#0B0F19] sm:p-7"
+        className="nx-login-card relative my-auto w-full max-w-lg overflow-hidden rounded-3xl border border-[#DCE7FF] bg-white p-6 shadow-2xl sm:p-7"
         role="dialog"
         aria-modal="true"
         aria-labelledby="nexora-profile-title"
@@ -622,7 +599,7 @@ const Navbar = ({ className = "" }) => {
           type="button"
           onClick={() => setProfileModalOpen(false)}
           aria-label="Close profile"
-          className="absolute right-4 top-4 grid h-9 w-9 place-items-center rounded-full border border-[#DCE7FF] bg-white text-[#64748B] transition hover:bg-[#EAF1FF] hover:text-[#0043FE] dark:bg-[#111827]"
+          className="absolute right-4 top-4 grid h-9 w-9 place-items-center rounded-full border border-[#DCE7FF] bg-white text-[#64748B] transition hover:bg-[#EAF1FF] hover:text-[#0043FE]"
         >
           <CloseIcon className="h-4 w-4" />
         </button>
@@ -700,7 +677,7 @@ const Navbar = ({ className = "" }) => {
                   setProfileSavedNotice(false);
                 }}
                 placeholder="Enter your name"
-                className="w-full rounded-xl border border-[#C9D9FF] bg-[#F8FAFF] px-3.5 py-2.5 text-sm text-[#102A56] outline-none transition focus:border-[#0043FE] focus:bg-white focus:ring-4 focus:ring-[#0043FE]/10 dark:bg-[#111827]"
+                className="w-full rounded-xl border border-[#C9D9FF] bg-[#F8FAFF] px-3.5 py-2.5 text-sm text-[#102A56] outline-none transition focus:border-[#0043FE] focus:bg-white focus:ring-4 focus:ring-[#0043FE]/10"
               />
             </div>
 
@@ -717,7 +694,7 @@ const Navbar = ({ className = "" }) => {
                 type="email"
                 value={profileForm.email}
                 readOnly
-                className="w-full cursor-not-allowed rounded-xl border border-[#DCE7FF] bg-[#F1F5F9] px-3.5 py-2.5 text-sm text-[#64748B] outline-none dark:bg-[#111827]/70"
+                className="w-full cursor-not-allowed rounded-xl border border-[#DCE7FF] bg-[#F1F5F9] px-3.5 py-2.5 text-sm text-[#64748B] outline-none"
               />
             </div>
           </div>
@@ -742,7 +719,7 @@ const Navbar = ({ className = "" }) => {
                 setProfileSavedNotice(false);
               }}
               placeholder="e.g. Frontend Developer or UI/UX Learner"
-              className="w-full rounded-xl border border-[#C9D9FF] bg-[#F8FAFF] px-3.5 py-2.5 text-sm text-[#102A56] outline-none transition focus:border-[#0043FE] focus:bg-white focus:ring-4 focus:ring-[#0043FE]/10 dark:bg-[#111827]"
+              className="w-full rounded-xl border border-[#C9D9FF] bg-[#F8FAFF] px-3.5 py-2.5 text-sm text-[#102A56] outline-none transition focus:border-[#0043FE] focus:bg-white focus:ring-4 focus:ring-[#0043FE]/10"
             />
           </div>
 
@@ -763,7 +740,7 @@ const Navbar = ({ className = "" }) => {
                 setProfileSavedNotice(false);
               }}
               placeholder="Add extra details about your learning journey..."
-              className="w-full resize-none rounded-xl border border-[#C9D9FF] bg-[#F8FAFF] px-3.5 py-2.5 text-sm text-[#102A56] outline-none transition focus:border-[#0043FE] focus:bg-white focus:ring-4 focus:ring-[#0043FE]/10 dark:bg-[#111827]"
+              className="w-full resize-none rounded-xl border border-[#C9D9FF] bg-[#F8FAFF] px-3.5 py-2.5 text-sm text-[#102A56] outline-none transition focus:border-[#0043FE] focus:bg-white focus:ring-4 focus:ring-[#0043FE]/10"
             />
           </div>
 
@@ -780,7 +757,7 @@ const Navbar = ({ className = "" }) => {
             <button
               type="button"
               onClick={() => setProfileModalOpen(false)}
-              className="rounded-xl border border-[#DCE7FF] px-5 py-2.5 text-sm font-bold text-[#102A56] transition hover:bg-[#F5F8FF] dark:hover:bg-[#111827]"
+              className="rounded-xl border border-[#DCE7FF] px-5 py-2.5 text-sm font-bold text-[#102A56] transition hover:bg-[#F5F8FF]"
             >
               Close
             </button>
@@ -797,7 +774,7 @@ const Navbar = ({ className = "" }) => {
   );
 
   const iconBtn =
-    "grid h-10 w-10 shrink-0 place-items-center rounded-full border border-[#0043FE]/15 bg-white text-[#102A56] shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-[#0043FE]/50 hover:bg-[#EAF1FF] hover:text-[#0043FE] hover:shadow-md hover:shadow-[#0043FE]/10 active:scale-90 dark:bg-[#0B0F19]";
+    "grid h-10 w-10 shrink-0 place-items-center rounded-full border border-[#0043FE]/15 bg-white text-[#102A56] shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-[#0043FE]/50 hover:bg-[#EAF1FF] hover:text-[#0043FE] hover:shadow-md hover:shadow-[#0043FE]/10 active:scale-90";
 
   const searchBox = () => {
     const showDropdown = searchOpen && query.trim().length > 0;
@@ -814,7 +791,7 @@ const Navbar = ({ className = "" }) => {
         <form
           onSubmit={handleSearch}
           role="search"
-          className="group flex items-center gap-2 rounded-full border border-[#102A56]/10 bg-white px-4 py-2 transition duration-300 hover:border-[#0043FE]/40 hover:shadow-md hover:shadow-[#0043FE]/10 focus-within:border-[#0043FE] focus-within:ring-4 focus-within:ring-[#0043FE]/10 dark:bg-[#0B0F19]"
+          className="group flex items-center gap-2 rounded-full border border-[#102A56]/10 bg-white px-4 py-2 transition duration-300 hover:border-[#0043FE]/40 hover:shadow-md hover:shadow-[#0043FE]/10 focus-within:border-[#0043FE] focus-within:ring-4 focus-within:ring-[#0043FE]/10"
         >
           <SearchIcon className="h-5 w-5 shrink-0 text-[#475569] transition group-hover:text-[#0043FE]" />
 
@@ -833,7 +810,7 @@ const Navbar = ({ className = "" }) => {
         </form>
 
         {showDropdown && (
-          <div className="absolute inset-x-0 top-full z-[120] mt-2 overflow-hidden rounded-2xl border border-[#DCE7FF] bg-white p-1.5 shadow-[0_16px_40px_rgba(16,42,86,0.18)] dark:border-slate-800 dark:bg-[#0B0F19]">
+          <div className="absolute inset-x-0 top-full z-[120] mt-2 overflow-hidden rounded-2xl border border-[#DCE7FF] bg-white p-1.5 shadow-[0_16px_40px_rgba(16,42,86,0.18)]">
             {searchSuggestions.length > 0 ? (
               <ul className="max-h-72 space-y-1 overflow-y-auto">
                 {searchSuggestions.map((course) => (
@@ -842,10 +819,10 @@ const Navbar = ({ className = "" }) => {
                       type="button"
                       onMouseDown={(event) => event.preventDefault()}
                       onClick={() => handleSelectCourseSuggestion(course)}
-                      className="flex w-full items-center justify-between gap-2 rounded-xl px-3 py-2 text-left transition hover:bg-[#EAF1FF] dark:hover:bg-[#111827]"
+                      className="flex w-full items-center justify-between gap-2 rounded-xl px-3 py-2 text-left transition hover:bg-[#EAF1FF]"
                     >
                       <span className="min-w-0">
-                        <span className="block truncate text-xs font-bold text-[#102A56] dark:text-slate-100">
+                        <span className="block truncate text-xs font-bold text-[#102A56]">
                           {course.title}
                         </span>
                         <span className="block truncate text-[11px] text-[#64748B]">
@@ -876,14 +853,14 @@ const Navbar = ({ className = "" }) => {
       onClick={closeLogin}
     >
       <div
-        className="nx-login-card relative my-auto w-full max-w-[390px] overflow-hidden rounded-[26px] border-[3px] border-[#0043FE] bg-gradient-to-b from-white to-[#F5F8FF] p-5 shadow-[0_0_0_4px_rgba(0,67,254,0.12),0_22px_65px_rgba(0,67,254,0.32),0_8px_0_rgba(0,67,254,0.12)] dark:from-[#0B0F19] dark:to-[#111827]"
+        className="nx-login-card relative my-auto w-full max-w-[390px] overflow-hidden rounded-[26px] border-[3px] border-[#0043FE] bg-gradient-to-b from-white to-[#F5F8FF] p-5 shadow-[0_0_0_4px_rgba(0,67,254,0.12),0_22px_65px_rgba(0,67,254,0.32),0_8px_0_rgba(0,67,254,0.12)]"
         onClick={(event) => event.stopPropagation()}
       >
         <button
           type="button"
           onClick={closeLogin}
           aria-label="Close login"
-          className="absolute right-3 top-3 z-20 grid h-8 w-8 place-items-center rounded-full border border-[#0043FE]/10 bg-white text-gray-400 shadow-sm transition hover:bg-[#EAF1FF] hover:text-[#0043FE] dark:bg-[#111827]"
+          className="absolute right-3 top-3 z-20 grid h-8 w-8 place-items-center rounded-full border border-[#0043FE]/10 bg-white text-gray-400 shadow-sm transition hover:bg-[#EAF1FF] hover:text-[#0043FE]"
         >
           <CloseIcon className="h-4 w-4" />
         </button>
@@ -999,7 +976,7 @@ const Navbar = ({ className = "" }) => {
                   placeholder="Enter your e-mail"
                   autoComplete="email"
                   aria-invalid={Boolean(errors.email)}
-                  className={`w-full rounded-xl border bg-white px-4 py-2.5 text-sm text-[#102A56] outline-none transition focus:ring-4 focus:ring-[#0043FE]/10 dark:bg-[#111827] ${
+                  className={`w-full rounded-xl border bg-white px-4 py-2.5 text-sm text-[#102A56] outline-none transition focus:ring-4 focus:ring-[#0043FE]/10 ${
                     errors.email
                       ? "border-red-500"
                       : "border-[#C9D9FF] focus:border-[#0043FE]"
@@ -1036,7 +1013,7 @@ const Navbar = ({ className = "" }) => {
                   placeholder="Enter your password"
                   autoComplete="current-password"
                   aria-invalid={Boolean(errors.password)}
-                  className={`w-full rounded-xl border bg-white px-4 py-2.5 text-sm text-[#102A56] outline-none transition focus:ring-4 focus:ring-[#0043FE]/10 dark:bg-[#111827] ${
+                  className={`w-full rounded-xl border bg-white px-4 py-2.5 text-sm text-[#102A56] outline-none transition focus:ring-4 focus:ring-[#0043FE]/10 ${
                     errors.password
                       ? "border-red-500"
                       : "border-[#C9D9FF] focus:border-[#0043FE]"
@@ -1072,7 +1049,7 @@ const Navbar = ({ className = "" }) => {
               <button
                 type="button"
                 aria-label="Continue with Google"
-                className="flex w-full items-center justify-center gap-3 rounded-xl border border-[#DCE7FF] bg-white py-2.5 text-sm font-semibold text-[#102A56] shadow-sm transition hover:border-[#0043FE]/40 hover:bg-[#F5F8FF] hover:shadow-md active:scale-[0.98] dark:bg-[#111827]"
+                className="flex w-full items-center justify-center gap-3 rounded-xl border border-[#DCE7FF] bg-white py-2.5 text-sm font-semibold text-[#102A56] shadow-sm transition hover:border-[#0043FE]/40 hover:bg-[#F5F8FF] hover:shadow-md active:scale-[0.98]"
               >
                 <svg className="h-5 w-5" viewBox="0 0 24 24" aria-hidden="true">
                   <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z" />
@@ -1086,9 +1063,9 @@ const Navbar = ({ className = "" }) => {
               <button
                 type="button"
                 aria-label="Continue with GitHub"
-                className="flex w-full items-center justify-center gap-3 rounded-xl border border-[#DCE7FF] bg-white py-2.5 text-sm font-semibold text-[#102A56] shadow-sm transition hover:border-[#0043FE]/40 hover:bg-[#F5F8FF] hover:shadow-md active:scale-[0.98] dark:bg-[#111827]"
+                className="flex w-full items-center justify-center gap-3 rounded-xl border border-[#DCE7FF] bg-white py-2.5 text-sm font-semibold text-[#102A56] shadow-sm transition hover:border-[#0043FE]/40 hover:bg-[#F5F8FF] hover:shadow-md active:scale-[0.98]"
               >
-                <svg className="h-5 w-5 text-[#181717] dark:text-white" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <svg className="h-5 w-5 text-[#181717]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                   <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
                 </svg>
                 Continue with GitHub
@@ -1097,9 +1074,9 @@ const Navbar = ({ className = "" }) => {
               <button
                 type="button"
                 aria-label="Continue with Apple"
-                className="flex w-full items-center justify-center gap-3 rounded-xl border border-[#DCE7FF] bg-white py-2.5 text-sm font-semibold text-[#102A56] shadow-sm transition hover:border-[#0043FE]/40 hover:bg-[#F5F8FF] hover:shadow-md active:scale-[0.98] dark:bg-[#111827]"
+                className="flex w-full items-center justify-center gap-3 rounded-xl border border-[#DCE7FF] bg-white py-2.5 text-sm font-semibold text-[#102A56] shadow-sm transition hover:border-[#0043FE]/40 hover:bg-[#F5F8FF] hover:shadow-md active:scale-[0.98]"
               >
-                <svg className="h-5 w-5 text-black dark:text-white" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <svg className="h-5 w-5 text-black" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                   <path d="M16.37 12.3c.02 2.1 1.84 2.8 1.86 2.81-.02.05-.29 1.01-.96 2-.58.86-1.18 1.72-2.13 1.74-.93.02-1.23-.56-2.3-.56-1.06 0-1.4.54-2.28.58-.92.04-1.62-.93-2.2-1.79-1.2-1.74-2.12-4.91-.88-7.05.62-1.06 1.73-1.73 2.94-1.75.91-.02 1.77.62 2.3.62.52 0 1.54-.77 2.6-.66.45.02 1.72.18 2.54 1.38-.07.04-1.52.89-1.5 2.68ZM14.67 6.5c.48-.58.8-1.38.71-2.18-.69.03-1.53.46-2.03 1.04-.45.52-.84 1.34-.73 2.13.77.06 1.57-.4 2.05-.99Z" />
                 </svg>
                 Continue with Apple
@@ -1121,7 +1098,6 @@ const Navbar = ({ className = "" }) => {
       </div>
     </div>
   );
-
 
   const handleLanguageToggle = () => {
     const nextLanguage = language === "en" ? "ar" : "en";
@@ -1205,8 +1181,8 @@ const Navbar = ({ className = "" }) => {
       <header
         className={`fixed inset-x-0 top-0 z-50 w-full transition-all duration-500 ${
           scrolled
-            ? "bg-white/95 shadow-lg shadow-[#102A56]/5 backdrop-blur-xl dark:!bg-[#05070c]/95 dark:shadow-black/40"
-            : "bg-white/90 backdrop-blur-xl dark:!bg-[#05070c]/90"
+            ? "bg-white/95 shadow-lg shadow-[#102A56]/5 backdrop-blur-xl"
+            : "bg-white/90 backdrop-blur-xl"
         } ${className}`}
       >
         <nav className="mx-0 flex w-full max-w-none items-center justify-between gap-4 border-b border-[#102A56]/10 px-5 py-3 transition-all duration-500 sm:px-8 lg:px-12">
@@ -1241,20 +1217,6 @@ const Navbar = ({ className = "" }) => {
           <div className="hidden items-center gap-2 lg:flex">
             <div className="w-56 xl:w-72">{searchBox()}</div>
 
-            <button
-              type="button"
-              onClick={toggleTheme}
-              aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
-              className={iconBtn}
-            >
-              {dark ? (
-                <MoonIcon className="h-5 w-5" />
-              ) : (
-                <SunIcon className="h-5 w-5" />
-              )}
-            </button>
-
-           {/* Language toggle - Desktop */}
             <button
               type="button"
               translate="no"
@@ -1299,7 +1261,7 @@ const Navbar = ({ className = "" }) => {
 
             <Link
               to="/courses"
-              className="group inline-flex items-center gap-2 rounded-full bg-[#102A56] px-5 py-2.5 text-sm font-semibold text-white transition duration-300 hover:-translate-y-0.5 hover:bg-[#0043FE] hover:shadow-lg hover:shadow-[#0043FE]/30 active:scale-95 dark:bg-[#0043FE] dark:hover:bg-[#386BFF]"
+              className="group inline-flex items-center gap-2 rounded-full bg-[#102A56] px-5 py-2.5 text-sm font-semibold text-white transition duration-300 hover:-translate-y-0.5 hover:bg-[#0043FE] hover:shadow-lg hover:shadow-[#0043FE]/30 active:scale-95"
             >
               Get Started
               <ArrowIcon className="h-4 w-4 transition group-hover:translate-x-1" />
@@ -1307,21 +1269,6 @@ const Navbar = ({ className = "" }) => {
           </div>
 
           <div className="flex items-center gap-1 lg:hidden">
-            <button
-              type="button"
-              onClick={toggleTheme}
-              aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
-              className={iconBtn}
-            >
-              {dark ? (
-                <MoonIcon className="h-5 w-5" />
-              ) : (
-                <SunIcon className="h-5 w-5" />
-              )}
-            </button>
-
-            {/* Language toggle - Mobile */}
-           {/* Language toggle - Mobile */}
             <button
               type="button"
               translate="no"
@@ -1381,7 +1328,7 @@ const Navbar = ({ className = "" }) => {
         </nav>
 
         {mobileMenu && (
-          <div className="border-b border-[#102A56]/10 bg-white px-5 py-4 dark:!bg-[#05070c] lg:hidden">
+          <div className="border-b border-[#102A56]/10 bg-white px-5 py-4 lg:hidden">
             <div className="mb-4">{searchBox()}</div>
 
             <ul className="space-y-1">
@@ -1395,7 +1342,7 @@ const Navbar = ({ className = "" }) => {
                       `block rounded-xl px-4 py-2.5 text-sm font-semibold transition ${
                         isActive
                           ? "bg-[#EAF1FF] text-[#0043FE]"
-                          : "text-[#102A56] hover:bg-[#F5F8FF] dark:hover:bg-[#111827]"
+                          : "text-[#102A56] hover:bg-[#F5F8FF]"
                       }`
                     }
                   >
@@ -1418,7 +1365,7 @@ const Navbar = ({ className = "" }) => {
                   <Link
                     to="/saved-courses"
                     onClick={() => setMobileMenu(false)}
-                    className="flex items-center justify-between rounded-xl px-4 py-2.5 text-sm font-semibold text-[#102A56] transition hover:bg-[#F5F8FF] dark:hover:bg-[#111827]"
+                    className="flex items-center justify-between rounded-xl px-4 py-2.5 text-sm font-semibold text-[#102A56] transition hover:bg-[#F5F8FF]"
                   >
                     <span>Saved Courses</span>
                     <span className="rounded-full bg-[#EAF1FF] px-2 py-0.5 text-xs font-bold text-[#0043FE]">
@@ -1428,7 +1375,7 @@ const Navbar = ({ className = "" }) => {
                   <Link
                     to="/my-learning"
                     onClick={() => setMobileMenu(false)}
-                    className="flex items-center justify-between rounded-xl px-4 py-2.5 text-sm font-semibold text-[#102A56] transition hover:bg-[#F5F8FF] dark:hover:bg-[#111827]"
+                    className="flex items-center justify-between rounded-xl px-4 py-2.5 text-sm font-semibold text-[#102A56] transition hover:bg-[#F5F8FF]"
                   >
                     <span>My Learning</span>
                     <span className="rounded-full bg-[#EAF1FF] px-2 py-0.5 text-xs font-bold text-[#0043FE]">
@@ -1438,7 +1385,7 @@ const Navbar = ({ className = "" }) => {
                   <button
                     type="button"
                     onClick={requestLogout}
-                    className="w-full rounded-xl bg-red-50 px-4 py-2.5 text-sm font-bold text-red-600 transition hover:bg-red-100 dark:bg-red-950/30 dark:text-red-400"
+                    className="w-full rounded-xl bg-red-50 px-4 py-2.5 text-sm font-bold text-red-600 transition hover:bg-red-100"
                   >
                     Sign Out
                   </button>
